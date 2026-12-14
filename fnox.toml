@@ -10,11 +10,18 @@
 #   fnox get VAPID_PUBLIC_KEY
 #   fnox exec -- node scripts/<...>.mjs
 
-[providers.mailflare_keychain]
-type = "keychain"
-service = "mailflare"
+
+[providers.project]
+# This project's own secrets: the "Projects/mailflare" folder in NodeWarden.
+type    = "bitwarden"
+profile = "NodeWarden"
+folder  = "Projects/mailflare"
 
 [secrets]
-VAPID_PUBLIC_KEY = { provider = "mailflare_keychain", value = "VAPID_PUBLIC_KEY" }
-VAPID_PRIVATE_KEY = { provider = "mailflare_keychain", value = "VAPID_PRIVATE_KEY" }
-VAPID_SUBJECT = { provider = "mailflare_keychain", value = "VAPID_SUBJECT" }
+VAPID_PUBLIC_KEY = { provider = "project", value = "mailflare__VAPID_PUBLIC_KEY" }
+VAPID_PRIVATE_KEY = { provider = "project", value = "mailflare__VAPID_PRIVATE_KEY" }
+VAPID_SUBJECT = { provider = "project", value = "mailflare__VAPID_SUBJECT" }
+
+# Added when the global secret list was removed (each repo lists its own):
+TURNSTILE_SECRET_KEY = { provider = "shared", value = "TURNSTILE_SECRET_KEY" }
+TURNSTILE_SITE_KEY = { provider = "project", value = "TURNSTILE_SITE_KEY" }
