@@ -15,6 +15,7 @@
     "preview": "npm run build && vp preview --port 3000",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
     "push:keys": "node scripts/generate-vapid-keys.mjs",
+    "secrets:push": "fnox exec --only VAPID_PRIVATE_KEY,TURNSTILE_SECRET_KEY -- sh -c ': \"${VAPID_PRIVATE_KEY:?}\" \"${TURNSTILE_SECRET_KEY:?}\" && printf %s \"$VAPID_PRIVATE_KEY\" | wrangler secret put VAPID_PRIVATE_KEY && printf %s \"$TURNSTILE_SECRET_KEY\" | wrangler secret put TURNSTILE_SECRET_KEY'",
     "db:bundle": "node scripts/generate-migration-bundle.mjs",
     "db:generate": "drizzle-kit generate",
     "db:generate:pg": "MAILFLARE_DB_DIALECT=postgres drizzle-kit generate --config=drizzle.config.pg.ts",

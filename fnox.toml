@@ -6,11 +6,14 @@
 # Commands that need them get them through fnox: fnox exec -- <command>
 # ──────────────────────────────────────────────────────────────────────────
 
-# Project-scoped fnox configuration for Mailflare.
+# Project-scoped fnox configuration for Mailflare: the Worker's secrets.
 #
-# Read from this directory:
-#   fnox get VAPID_PUBLIC_KEY
-#   fnox exec -- node scripts/<...>.mjs
+# `npm run secrets:push` sets them on the deployed Worker from NodeWarden
+# (wrangler secret put, value on stdin), so nothing is pasted by hand.
+#
+# Public values are not secrets and are not listed here: VAPID_PUBLIC_KEY and
+# VAPID_SUBJECT are Worker variables, NEXT_PUBLIC_TURNSTILE_SITE_KEY is read at
+# build time (docs/deployment.md, package.json "cloudflare.bindings").
 
 
 [providers.shared]
@@ -26,10 +29,8 @@ profile = "NodeWarden"
 folder  = "Projects/mailflare"
 
 [secrets]
-VAPID_PUBLIC_KEY = { provider = "project", value = "mailflare__VAPID_PUBLIC_KEY" }
+# Web Push signing key; keep the same pair across deploys or browser
+# subscriptions stop working (src/lib/push/server.ts).
 VAPID_PRIVATE_KEY = { provider = "project", value = "mailflare__VAPID_PRIVATE_KEY" }
-VAPID_SUBJECT = { provider = "project", value = "mailflare__VAPID_SUBJECT" }
-
-# Added when the global secret list was removed (each repo lists its own):
+# Turnstile verification on login and first-run registration (src/lib/auth/turnstile.ts).
 TURNSTILE_SECRET_KEY = { provider = "shared", value = "TURNSTILE_SECRET_KEY" }
-TURNSTILE_SITE_KEY = { provider = "project", value = "TURNSTILE_SITE_KEY" }
